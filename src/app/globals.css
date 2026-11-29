@@ -3,11 +3,29 @@
 @tailwind utilities;
 
 :root {
-  --background: #0f1115;
-  --foreground: #e6e8eb;
-  --surface: #15181e;
-  --border-muted: #222631;
-  --accent-amber: #d49e6a;
+  /* Modo Oscuro Suavizado (menos oscuro que #000, fondo grafito equilibrado) */
+  --background: #181b22;
+  --surface: #212530;
+  --surface-hover: #292e3c;
+  --border-muted: #323847;
+  --foreground: #ffffff;
+  --text-primary: #ffffff;
+  --text-secondary: #f0f4f8;
+  --text-muted: #e2e8f0;
+  --accent: #e5a76c;
+}
+
+[data-theme='light'] {
+  /* Modo Claro sereno */
+  --background: #f4f5f8;
+  --surface: #ffffff;
+  --surface-hover: #eaecee;
+  --border-muted: #d5d9e2;
+  --foreground: #11141a;
+  --text-primary: #11141a;
+  --text-secondary: #242933;
+  --text-muted: #4b5563;
+  --accent: #b87333;
 }
 
 body {
@@ -17,6 +35,7 @@ body {
   overflow-x: hidden;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 /* Minimalist Scrollbar */
@@ -30,18 +49,18 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.2);
   border-radius: 9999px;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.2);
+[data-theme='light'] ::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
 }
 
-/* A Soft Murmur Zen Range Sliders */
+/* Zen Tactile Range Sliders */
 input[type=range] {
   -webkit-appearance: none;
-  background: #222631;
+  background: var(--border-muted);
   border-radius: 9999px;
   height: 4px;
 }
@@ -51,21 +70,20 @@ input[type=range]::-webkit-slider-thumb {
   height: 14px;
   width: 14px;
   border-radius: 50%;
-  background: #e6e8eb;
-  border: 2px solid #d49e6a;
-  box-shadow: 0 0 8px rgba(212, 158, 106, 0.3);
+  background: #ffffff;
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 8px rgba(229, 167, 108, 0.35);
   cursor: pointer;
   transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
 }
 
 input[type=range]::-webkit-slider-thumb:hover {
   transform: scale(1.2);
-  background: #ffffff;
 }
 
 input[type=range].slider-inactive::-webkit-slider-thumb {
-  border-color: #535965;
-  background: #8b929e;
+  border-color: #718096;
+  background: #cbd5e0;
   box-shadow: none;
 }
 

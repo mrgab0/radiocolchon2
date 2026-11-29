@@ -80,6 +80,15 @@ export default function Home() {
   const [showAIStudioModal, setShowAIStudioModal] = useState<boolean>(false);
   const [showPhysicalModal, setShowPhysicalModal] = useState<boolean>(false);
 
+  // Theme State (Dark / Light)
+  const [themeMode, setThemeMode] = useState<'dark' | 'light'>('dark');
+
+  const handleToggleTheme = () => {
+    const nextTheme = themeMode === 'dark' ? 'light' : 'dark';
+    setThemeMode(nextTheme);
+    document.documentElement.setAttribute('data-theme', nextTheme);
+  };
+
   // Active Category Filter for Sounds
   const [categoryFilter, setCategoryFilter] = useState<string>('all');
 
@@ -492,7 +501,7 @@ export default function Home() {
   const activeCount = tracks.filter((t) => t.isPlaying && t.volume > 0).length;
 
   return (
-    <main className="relative min-h-screen pb-20 text-[#e6e8eb] flex flex-col justify-between selection:bg-[#d49e6a]/20">
+    <main className="relative min-h-screen pb-20 text-[var(--foreground)] flex flex-col justify-between selection:bg-[var(--accent)]/20">
       {/* Background Visualizer (Subtle Canvas) */}
       <BackgroundVisualizer config={visualizerConfig} analyserNode={analyserNode} />
 
@@ -505,6 +514,8 @@ export default function Home() {
         timerSecondsRemaining={timerRemaining}
         isBinauralActive={binauralState.enabled && !binauralState.isMuted}
         isPhysicalRainActive={isPhysicalRainActive}
+        themeMode={themeMode}
+        onToggleTheme={handleToggleTheme}
         onToggleMasterPlay={handleToggleMasterPlay}
         onVolumeChange={handleMasterVolume}
         onToggleMute={handleMasterMute}
@@ -522,43 +533,43 @@ export default function Home() {
       <div className="mx-auto max-w-5xl px-4 sm:px-6 mt-8 w-full flex-1">
         {/* Category Filters Bar */}
         <div className="flex items-center justify-between gap-3 overflow-x-auto pb-2 scrollbar-none mb-8">
-          <div className="flex items-center gap-1.5 p-1 rounded-xl bg-[#15181e] border border-[#222631]">
+          <div className="flex items-center gap-1.5 p-1 rounded-xl bg-[var(--surface)] border border-[var(--border-muted)]">
             <button
               onClick={() => setCategoryFilter('all')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                 categoryFilter === 'all'
-                  ? 'bg-[#222631] text-[#f3f4f6] shadow-sm'
-                  : 'text-[#8b929e] hover:text-[#e6e8eb]'
+                  ? 'bg-[var(--border-muted)] text-white shadow-sm'
+                  : 'text-white/80 hover:text-white'
               }`}
             >
               Todos ({tracks.length})
             </button>
             <button
               onClick={() => setCategoryFilter('nature')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                 categoryFilter === 'nature'
-                  ? 'bg-[#222631] text-[#f3f4f6] shadow-sm'
-                  : 'text-[#8b929e] hover:text-[#e6e8eb]'
+                  ? 'bg-[var(--border-muted)] text-white shadow-sm'
+                  : 'text-white/80 hover:text-white'
               }`}
             >
               Naturaleza
             </button>
             <button
               onClick={() => setCategoryFilter('relax')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                 categoryFilter === 'relax'
-                  ? 'bg-[#d49e6a]/20 text-[#e8b07a] border border-[#d49e6a]/30'
-                  : 'text-[#8b929e] hover:text-[#e8b07a]'
+                  ? 'bg-[var(--accent)]/20 text-[var(--accent)] border border-[var(--accent)]/40'
+                  : 'text-white/80 hover:text-[var(--accent)]'
               }`}
             >
               Creados con IA
             </button>
             <button
               onClick={() => setCategoryFilter('noise')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                 categoryFilter === 'noise'
-                  ? 'bg-[#222631] text-[#f3f4f6] shadow-sm'
-                  : 'text-[#8b929e] hover:text-[#e6e8eb]'
+                  ? 'bg-[var(--border-muted)] text-white shadow-sm'
+                  : 'text-white/80 hover:text-white'
               }`}
             >
               Ruido y Síntesis
@@ -566,10 +577,10 @@ export default function Home() {
             {activeCount > 0 && (
               <button
                 onClick={() => setCategoryFilter('active')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                   categoryFilter === 'active'
-                    ? 'bg-[#d49e6a] text-[#0f1115] font-semibold'
-                    : 'text-[#d49e6a] hover:text-[#e8b07a]'
+                    ? 'bg-[var(--accent)] text-[#11141a]'
+                    : 'text-[var(--accent)] hover:text-white'
                 }`}
               >
                 Activos ({activeCount})
@@ -580,9 +591,9 @@ export default function Home() {
           {/* Quick AI Generator Discreet Button */}
           <button
             onClick={() => setShowAIStudioModal(true)}
-            className="hidden sm:flex items-center gap-2 px-3.5 py-1.5 rounded-xl border border-[#222631] bg-[#15181e] text-xs font-medium text-[#8b929e] hover:text-[#e8b07a] hover:border-[#d49e6a]/40 transition-all"
+            className="hidden sm:flex items-center gap-2 px-3.5 py-1.5 rounded-xl border border-[var(--border-muted)] bg-[var(--surface)] text-xs font-semibold text-white hover:text-[var(--accent)] hover:border-[var(--accent)] transition-all"
           >
-            <Sparkles className="w-3.5 h-3.5 text-[#d49e6a]" />
+            <Sparkles className="w-3.5 h-3.5 text-[var(--accent)]" />
             <span>+ Generar ambiente con IA</span>
           </button>
         </div>
@@ -601,9 +612,9 @@ export default function Home() {
         </div>
 
         {/* Minimalist Acoustic Telemetry Footer */}
-        <div className="mt-12 py-3 px-4 rounded-xl border border-[#222631]/80 bg-[#15181e]/40 flex items-center justify-between text-[11px] text-[#8b929e] font-mono">
+        <div className="mt-12 py-3 px-4 rounded-xl border border-[var(--border-muted)] bg-[var(--surface)] flex items-center justify-between text-[11px] text-white font-mono">
           <div className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#d49e6a]"></span>
+            <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]"></span>
             <span>{activeCount} {activeCount === 1 ? 'canal activo' : 'canales activos'}</span>
           </div>
           <div>

@@ -54,8 +54,8 @@ export const SoundCard: React.FC<SoundCardProps> = ({
     <div
       className={`group relative rounded-2xl border p-4 sm:p-5 transition-all duration-300 flex flex-col justify-between ${
         isActive
-          ? 'bg-[#15181e] border-[#d49e6a]/40 shadow-[0_0_24px_-6px_rgba(212,158,106,0.18)]'
-          : 'bg-[#15181e]/60 border-[#222631] hover:border-[#333a4a] text-slate-400'
+          ? 'bg-[var(--surface)] border-[var(--accent)] shadow-[0_0_24px_-4px_rgba(229,167,108,0.25)]'
+          : 'bg-[var(--surface)] border-[var(--border-muted)] hover:border-[var(--accent)]/50'
       }`}
     >
       {/* Top Row: Icon + Sound Info + Quick Mute */}
@@ -67,21 +67,19 @@ export const SoundCard: React.FC<SoundCardProps> = ({
           <div
             className={`p-2.5 rounded-xl transition-all duration-300 ${
               isActive
-                ? 'text-[#e8b07a] bg-[#d49e6a]/15 shadow-inner'
-                : 'text-slate-500 bg-[#222631]/40 group-hover/btn:text-slate-300'
+                ? 'text-[var(--accent)] bg-[var(--accent)]/15 shadow-inner'
+                : 'text-white bg-[var(--border-muted)] group-hover/btn:scale-105'
             }`}
           >
-            <IconComponent className="w-5 h-5 transition-transform group-hover/btn:scale-105" />
+            <IconComponent className="w-5 h-5 transition-transform" />
           </div>
           <div className="min-w-0">
             <h3
-              className={`font-medium text-sm leading-tight tracking-tight transition-colors truncate ${
-                isActive ? 'text-[#f3f4f6]' : 'text-slate-300 group-hover/btn:text-white'
-              }`}
+              className={`font-semibold text-sm leading-tight tracking-tight text-white transition-colors truncate`}
             >
               {track.name}
             </h3>
-            <span className="text-[11px] text-slate-500 font-normal">
+            <span className="text-[11px] text-[var(--text-secondary)] font-normal">
               {track.category === 'nature'
                 ? 'Naturaleza'
                 : track.category === 'noise'
@@ -97,7 +95,7 @@ export const SoundCard: React.FC<SoundCardProps> = ({
             className={`p-1.5 rounded-lg border transition-colors ${
               track.isMuted
                 ? 'bg-red-500/10 border-red-500/20 text-red-400'
-                : 'bg-[#222631]/60 border-transparent text-slate-400 hover:text-white'
+                : 'bg-[var(--border-muted)] border-transparent text-white hover:text-white'
             }`}
             title={track.isMuted ? 'Desmutear' : 'Silenciar'}
           >
@@ -107,19 +105,19 @@ export const SoundCard: React.FC<SoundCardProps> = ({
       </div>
 
       {/* Description */}
-      <p className="mt-3 text-[11px] text-slate-500 line-clamp-1 leading-relaxed">
+      <p className="mt-3 text-[11px] text-[var(--text-muted)] line-clamp-1 leading-relaxed">
         {track.description}
       </p>
 
       {/* Tactile Range Slider Section */}
-      <div className="mt-4 pt-3 border-t border-[#222631]/80">
+      <div className="mt-4 pt-3 border-t border-[var(--border-muted)]">
         <div className="flex items-center justify-between text-xs mb-2">
-          <span className="text-[11px] text-slate-500 font-medium tracking-wide uppercase">
+          <span className="text-[11px] text-[var(--text-secondary)] font-medium tracking-wide uppercase">
             Nivel
           </span>
           <span
-            className={`font-mono text-xs font-semibold transition-colors ${
-              isActive ? 'text-[#e8b07a]' : 'text-slate-600'
+            className={`font-mono text-xs font-bold transition-colors ${
+              isActive ? 'text-[var(--accent)]' : 'text-white'
             }`}
           >
             {volumePercentage}%
