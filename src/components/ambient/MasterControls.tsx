@@ -71,7 +71,7 @@ export const MasterControls: React.FC<MasterControlsProps> = ({
   const isAnySoundAvailable = activeCount > 0 || isBinauralActive || isPhysicalRainActive;
 
   return (
-    <header className="sticky top-0 z-30 w-full border-b border-[var(--border-muted)] bg-[var(--background)]/95 backdrop-blur-xl transition-all">
+    <header className="sticky top-0 z-30 w-full border-b-2 border-[var(--border-muted)] bg-[var(--background)]/95 backdrop-blur-xl transition-all shadow-sm">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 py-3.5 flex flex-col md:flex-row items-center justify-between gap-4">
         
         {/* Left: Brand + Acoustic Status */}
@@ -82,8 +82,8 @@ export const MasterControls: React.FC<MasterControlsProps> = ({
               disabled={!isAnySoundAvailable}
               className={`w-10 h-10 rounded-full flex items-center justify-center transition-all ${
                 isPlaying
-                  ? 'bg-[var(--accent)] text-[#11141a] shadow-[0_0_16px_rgba(229,167,108,0.4)]'
-                  : 'bg-[var(--surface)] text-white border border-[var(--border-muted)] hover:border-[var(--accent)] disabled:opacity-30'
+                  ? 'bg-[var(--accent)] text-white shadow-md'
+                  : 'bg-[var(--surface)] text-[var(--text-primary)] border-2 border-[var(--border-muted)] hover:border-[var(--accent)] disabled:opacity-30'
               }`}
               title={isPlaying ? 'Pausar todo' : 'Reproducir'}
             >
@@ -91,20 +91,20 @@ export const MasterControls: React.FC<MasterControlsProps> = ({
             </button>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-sm font-bold tracking-tight text-white">
+                <h1 className="text-sm font-extrabold tracking-tight text-[var(--text-primary)]">
                   RadioColchón
                 </h1>
-                <span className="text-[10px] tracking-widest uppercase font-mono px-1.5 py-0.5 rounded bg-[var(--border-muted)] text-white">
+                <span className="text-[10px] tracking-widest uppercase font-mono font-bold px-1.5 py-0.5 rounded border border-[var(--border-muted)] bg-[var(--surface)] text-[var(--text-primary)]">
                   Zen
                 </span>
               </div>
-              <div className="flex items-center gap-2 text-[11px] text-[var(--text-secondary)]">
+              <div className="flex items-center gap-2 text-[11px] text-[var(--text-secondary)] font-medium">
                 <span>{activeCount} {activeCount === 1 ? 'canal activo' : 'canales activos'}</span>
                 {isBinauralActive && (
-                  <span className="text-[var(--accent)] font-semibold">• Binaural</span>
+                  <span className="text-[var(--accent)] font-bold">• Binaural</span>
                 )}
                 {isPhysicalRainActive && (
-                  <span className="text-sky-300 font-semibold">• Acústica</span>
+                  <span className="text-sky-500 font-bold">• Acústica</span>
                 )}
               </div>
             </div>
@@ -115,7 +115,7 @@ export const MasterControls: React.FC<MasterControlsProps> = ({
             <button
               onClick={onStopAll}
               title="Apagar todo"
-              className="md:hidden p-2 rounded-lg bg-[var(--border-muted)] text-white"
+              className="md:hidden p-2 rounded-lg bg-[var(--surface)] border-2 border-[var(--border-muted)] text-[var(--text-primary)] hover:border-red-500 hover:text-red-500"
             >
               <Square className="w-4 h-4" />
             </button>
@@ -123,20 +123,20 @@ export const MasterControls: React.FC<MasterControlsProps> = ({
         </div>
 
         {/* Center: Tactile Master Volume */}
-        <div className="flex items-center gap-3 w-full md:w-64 bg-[var(--surface)] px-3.5 py-2 rounded-xl border border-[var(--border-muted)]">
+        <div className="flex items-center gap-3 w-full md:w-64 bg-[var(--surface)] px-3.5 py-2 rounded-xl border-2 border-[var(--border-muted)]">
           <button
             onClick={onToggleMute}
             className={`transition-colors ${
-              isMuted ? 'text-red-400' : 'text-white hover:text-[var(--accent)]'
+              isMuted ? 'text-red-500' : 'text-[var(--text-primary)] hover:text-[var(--accent)]'
             }`}
             title={isMuted ? 'Desmutear' : 'Silenciar'}
           >
             {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
           </button>
           <div className="flex-1">
-            <div className="flex justify-between text-[10px] text-white mb-1 font-mono">
-              <span className="uppercase tracking-wider font-semibold">Master</span>
-              <span className={isMuted ? 'text-slate-400' : 'text-[var(--accent)] font-bold'}>
+            <div className="flex justify-between text-[10px] text-[var(--text-primary)] mb-1 font-mono">
+              <span className="uppercase tracking-wider font-bold">Master</span>
+              <span className={isMuted ? 'text-slate-400' : 'text-[var(--accent)] font-extrabold'}>
                 {isMuted ? '0%' : `${Math.round(masterVolume * 100)}%`}
               </span>
             </div>
@@ -156,20 +156,20 @@ export const MasterControls: React.FC<MasterControlsProps> = ({
 
         {/* Right: Restrained Tools Toolbar */}
         <div className="flex items-center flex-wrap justify-end gap-1.5 w-full md:w-auto">
-          {/* Theme Switcher Toggle (Claro / Oscuro) */}
+          {/* Theme Switcher Toggle */}
           <button
             onClick={onToggleTheme}
             title={themeMode === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
-            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[var(--surface)] border border-[var(--border-muted)] text-white hover:border-[var(--accent)] text-xs transition-colors"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[var(--surface)] border-2 border-[var(--border-muted)] text-[var(--text-primary)] hover:border-[var(--accent)] text-xs font-semibold transition-colors"
           >
             {themeMode === 'dark' ? (
               <>
-                <Sun className="w-3.5 h-3.5 text-amber-300" />
+                <Sun className="w-3.5 h-3.5 text-amber-400" />
                 <span className="hidden sm:inline">Claro</span>
               </>
             ) : (
               <>
-                <Moon className="w-3.5 h-3.5 text-indigo-400" />
+                <Moon className="w-3.5 h-3.5 text-indigo-500" />
                 <span className="hidden sm:inline">Oscuro</span>
               </>
             )}
@@ -179,7 +179,7 @@ export const MasterControls: React.FC<MasterControlsProps> = ({
           <button
             onClick={onRandomizeMix}
             title="Mezcla armónica aleatoria"
-            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[var(--surface)] border border-[var(--border-muted)] text-white hover:border-[var(--accent)] text-xs transition-colors"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[var(--surface)] border-2 border-[var(--border-muted)] text-[var(--text-primary)] hover:border-[var(--accent)] text-xs font-semibold transition-colors"
           >
             <Shuffle className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Mezclar</span>
@@ -189,10 +189,10 @@ export const MasterControls: React.FC<MasterControlsProps> = ({
           <button
             onClick={onOpenTimer}
             title="Temporizador de apagado"
-            className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs transition-colors ${
+            className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border-2 text-xs font-bold transition-colors ${
               timerSecondsRemaining > 0
-                ? 'bg-[var(--accent)]/15 border-[var(--accent)] text-[var(--accent)] font-semibold'
-                : 'bg-[var(--surface)] border-[var(--border-muted)] text-white hover:border-[var(--accent)]'
+                ? 'bg-[var(--accent)]/15 border-[var(--accent)] text-[var(--accent)]'
+                : 'bg-[var(--surface)] border-[var(--border-muted)] text-[var(--text-primary)] hover:border-[var(--accent)]'
             }`}
           >
             <Clock className="w-3.5 h-3.5" />
@@ -205,7 +205,7 @@ export const MasterControls: React.FC<MasterControlsProps> = ({
           <button
             onClick={onOpenPresets}
             title="Mezclas guardadas"
-            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[var(--surface)] border border-[var(--border-muted)] text-white hover:border-[var(--accent)] text-xs transition-colors"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[var(--surface)] border-2 border-[var(--border-muted)] text-[var(--text-primary)] hover:border-[var(--accent)] text-xs font-semibold transition-colors"
           >
             <Bookmark className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Guardados</span>
@@ -215,10 +215,10 @@ export const MasterControls: React.FC<MasterControlsProps> = ({
           <button
             onClick={onToggleBinaural}
             title="Ondas binaurales theta/delta"
-            className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs transition-colors ${
+            className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border-2 text-xs font-bold transition-colors ${
               isBinauralActive
-                ? 'bg-[var(--accent)]/15 border-[var(--accent)] text-[var(--accent)] font-semibold'
-                : 'bg-[var(--surface)] border-[var(--border-muted)] text-white hover:border-[var(--accent)]'
+                ? 'bg-[var(--accent)]/15 border-[var(--accent)] text-[var(--accent)]'
+                : 'bg-[var(--surface)] border-[var(--border-muted)] text-[var(--text-primary)] hover:border-[var(--accent)]'
             }`}
           >
             <Headphones className="w-3.5 h-3.5" />
@@ -229,10 +229,10 @@ export const MasterControls: React.FC<MasterControlsProps> = ({
           <button
             onClick={onOpenPhysicalAcoustics}
             title="Microfísica de lluvia y superficies"
-            className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs transition-colors ${
+            className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border-2 text-xs font-bold transition-colors ${
               isPhysicalRainActive
-                ? 'bg-sky-500/15 border-sky-500/40 text-sky-300 font-semibold'
-                : 'bg-[var(--surface)] border-[var(--border-muted)] text-white hover:border-[var(--accent)]'
+                ? 'bg-sky-500/15 border-sky-500 text-sky-500'
+                : 'bg-[var(--surface)] border-[var(--border-muted)] text-[var(--text-primary)] hover:border-[var(--accent)]'
             }`}
           >
             <span>🌧️</span>
@@ -243,7 +243,7 @@ export const MasterControls: React.FC<MasterControlsProps> = ({
           <button
             onClick={onOpenVisualizer}
             title="Atmósfera visual de fondo"
-            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[var(--surface)] border border-[var(--border-muted)] text-white hover:border-[var(--accent)] text-xs transition-colors"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[var(--surface)] border-2 border-[var(--border-muted)] text-[var(--text-primary)] hover:border-[var(--accent)] text-xs font-semibold transition-colors"
           >
             <SlidersHorizontal className="w-3.5 h-3.5" />
           </button>
@@ -252,7 +252,7 @@ export const MasterControls: React.FC<MasterControlsProps> = ({
           <button
             onClick={onOpenAIStudio}
             title="Generar sonidos con IA"
-            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[var(--surface)] border border-[var(--border-muted)] text-white hover:text-[var(--accent)] hover:border-[var(--accent)] text-xs transition-colors"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[var(--surface)] border-2 border-[var(--border-muted)] text-[var(--text-primary)] hover:text-[var(--accent)] hover:border-[var(--accent)] text-xs font-bold transition-colors"
           >
             <Sparkles className="w-3.5 h-3.5 text-[var(--accent)]" />
             <span className="hidden xl:inline">Estudio IA</span>
@@ -263,7 +263,7 @@ export const MasterControls: React.FC<MasterControlsProps> = ({
             <button
               onClick={onStopAll}
               title="Apagar todo"
-              className="hidden md:flex items-center p-2 rounded-lg bg-[var(--border-muted)] text-white hover:bg-red-500/20 hover:text-red-300 transition-colors"
+              className="hidden md:flex items-center p-2 rounded-lg bg-[var(--surface)] border-2 border-[var(--border-muted)] text-[var(--text-primary)] hover:border-red-500 hover:text-red-500 transition-colors"
             >
               <Square className="w-3.5 h-3.5" />
             </button>

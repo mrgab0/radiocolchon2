@@ -533,43 +533,43 @@ export default function Home() {
       <div className="mx-auto max-w-5xl px-4 sm:px-6 mt-8 w-full flex-1">
         {/* Category Filters Bar */}
         <div className="flex items-center justify-between gap-3 overflow-x-auto pb-2 scrollbar-none mb-8">
-          <div className="flex items-center gap-1.5 p-1 rounded-xl bg-[var(--surface)] border border-[var(--border-muted)]">
+          <div className="flex items-center gap-1.5 p-1 rounded-xl bg-[var(--surface)] border-2 border-[var(--border-muted)]">
             <button
               onClick={() => setCategoryFilter('all')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                 categoryFilter === 'all'
-                  ? 'bg-[var(--border-muted)] text-white shadow-sm'
-                  : 'text-white/80 hover:text-white'
+                  ? 'bg-[var(--border-muted)] text-[var(--text-primary)] shadow-sm'
+                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
             >
               Todos ({tracks.length})
             </button>
             <button
               onClick={() => setCategoryFilter('nature')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                 categoryFilter === 'nature'
-                  ? 'bg-[var(--border-muted)] text-white shadow-sm'
-                  : 'text-white/80 hover:text-white'
+                  ? 'bg-[var(--border-muted)] text-[var(--text-primary)] shadow-sm'
+                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
             >
               Naturaleza
             </button>
             <button
               onClick={() => setCategoryFilter('relax')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                 categoryFilter === 'relax'
-                  ? 'bg-[var(--accent)]/20 text-[var(--accent)] border border-[var(--accent)]/40'
-                  : 'text-white/80 hover:text-[var(--accent)]'
+                  ? 'bg-[var(--accent)]/20 text-[var(--accent)] border-2 border-[var(--accent)]'
+                  : 'text-[var(--text-secondary)] hover:text-[var(--accent)]'
               }`}
             >
               Creados con IA
             </button>
             <button
               onClick={() => setCategoryFilter('noise')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                 categoryFilter === 'noise'
-                  ? 'bg-[var(--border-muted)] text-white shadow-sm'
-                  : 'text-white/80 hover:text-white'
+                  ? 'bg-[var(--border-muted)] text-[var(--text-primary)] shadow-sm'
+                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
             >
               Ruido y Síntesis
@@ -577,10 +577,10 @@ export default function Home() {
             {activeCount > 0 && (
               <button
                 onClick={() => setCategoryFilter('active')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all ${
                   categoryFilter === 'active'
-                    ? 'bg-[var(--accent)] text-[#11141a]'
-                    : 'text-[var(--accent)] hover:text-white'
+                    ? 'bg-[var(--accent)] text-white shadow-sm'
+                    : 'text-[var(--accent)] hover:text-[var(--text-primary)]'
                 }`}
               >
                 Activos ({activeCount})
@@ -591,7 +591,7 @@ export default function Home() {
           {/* Quick AI Generator Discreet Button */}
           <button
             onClick={() => setShowAIStudioModal(true)}
-            className="hidden sm:flex items-center gap-2 px-3.5 py-1.5 rounded-xl border border-[var(--border-muted)] bg-[var(--surface)] text-xs font-semibold text-white hover:text-[var(--accent)] hover:border-[var(--accent)] transition-all"
+            className="hidden sm:flex items-center gap-2 px-3.5 py-1.5 rounded-xl border-2 border-[var(--border-muted)] bg-[var(--surface)] text-xs font-bold text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-all"
           >
             <Sparkles className="w-3.5 h-3.5 text-[var(--accent)]" />
             <span>+ Generar ambiente con IA</span>
@@ -599,7 +599,7 @@ export default function Home() {
         </div>
 
         {/* Minimalist Sounds Grid (A Soft Murmur Style) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
           {filteredTracks.map((track) => (
             <SoundCard
               key={track.id}
@@ -612,9 +612,9 @@ export default function Home() {
         </div>
 
         {/* Minimalist Acoustic Telemetry Footer */}
-        <div className="mt-12 py-3 px-4 rounded-xl border border-[var(--border-muted)] bg-[var(--surface)] flex items-center justify-between text-[11px] text-white font-mono">
+        <div className="mt-12 py-3 px-4 rounded-xl border-2 border-[var(--border-muted)] bg-[var(--surface)] flex items-center justify-between text-[11px] text-[var(--text-primary)] font-mono font-bold shadow-sm">
           <div className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]"></span>
+            <span className="w-2 h-2 rounded-full bg-[var(--accent)] animate-pulse"></span>
             <span>{activeCount} {activeCount === 1 ? 'canal activo' : 'canales activos'}</span>
           </div>
           <div>

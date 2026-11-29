@@ -52,10 +52,10 @@ export const SoundCard: React.FC<SoundCardProps> = ({
 
   return (
     <div
-      className={`group relative rounded-2xl border p-4 sm:p-5 transition-all duration-300 flex flex-col justify-between ${
+      className={`group relative rounded-2xl border-2 p-4 sm:p-5 transition-all duration-200 flex flex-col justify-between shadow-sm ${
         isActive
-          ? 'bg-[var(--surface)] border-[var(--accent)] shadow-[0_0_24px_-4px_rgba(229,167,108,0.25)]'
-          : 'bg-[var(--surface)] border-[var(--border-muted)] hover:border-[var(--accent)]/50'
+          ? 'bg-[var(--surface)] border-[var(--accent)] shadow-[0_4px_16px_-2px_rgba(0,0,0,0.18)] ring-1 ring-[var(--accent)]/40'
+          : 'bg-[var(--surface)] border-[var(--border-muted)] hover:border-[var(--accent)]'
       }`}
     >
       {/* Top Row: Icon + Sound Info + Quick Mute */}
@@ -65,21 +65,19 @@ export const SoundCard: React.FC<SoundCardProps> = ({
           className="flex items-center gap-3.5 text-left focus:outline-none flex-1 group/btn"
         >
           <div
-            className={`p-2.5 rounded-xl transition-all duration-300 ${
+            className={`p-2.5 rounded-xl border transition-all duration-200 ${
               isActive
-                ? 'text-[var(--accent)] bg-[var(--accent)]/15 shadow-inner'
-                : 'text-white bg-[var(--border-muted)] group-hover/btn:scale-105'
+                ? 'text-[var(--accent)] bg-[var(--accent)]/15 border-[var(--accent)]/40 shadow-sm'
+                : 'text-[var(--text-primary)] bg-[var(--surface-hover)] border-[var(--border-muted)] group-hover/btn:border-[var(--accent)]'
             }`}
           >
             <IconComponent className="w-5 h-5 transition-transform" />
           </div>
           <div className="min-w-0">
-            <h3
-              className={`font-semibold text-sm leading-tight tracking-tight text-white transition-colors truncate`}
-            >
+            <h3 className="font-bold text-sm leading-tight tracking-tight text-[var(--text-primary)] transition-colors truncate">
               {track.name}
             </h3>
-            <span className="text-[11px] text-[var(--text-secondary)] font-normal">
+            <span className="text-[11px] text-[var(--text-secondary)] font-medium">
               {track.category === 'nature'
                 ? 'Naturaleza'
                 : track.category === 'noise'
@@ -92,10 +90,10 @@ export const SoundCard: React.FC<SoundCardProps> = ({
         {isActive && (
           <button
             onClick={() => onToggleMute(track.id)}
-            className={`p-1.5 rounded-lg border transition-colors ${
+            className={`p-1.5 rounded-lg border-2 transition-colors ${
               track.isMuted
-                ? 'bg-red-500/10 border-red-500/20 text-red-400'
-                : 'bg-[var(--border-muted)] border-transparent text-white hover:text-white'
+                ? 'bg-red-500/15 border-red-500 text-red-500'
+                : 'bg-[var(--surface-hover)] border-[var(--border-muted)] text-[var(--text-primary)] hover:border-[var(--accent)]'
             }`}
             title={track.isMuted ? 'Desmutear' : 'Silenciar'}
           >
@@ -105,19 +103,19 @@ export const SoundCard: React.FC<SoundCardProps> = ({
       </div>
 
       {/* Description */}
-      <p className="mt-3 text-[11px] text-[var(--text-muted)] line-clamp-1 leading-relaxed">
+      <p className="mt-3 text-[11px] text-[var(--text-secondary)] line-clamp-1 leading-relaxed font-normal">
         {track.description}
       </p>
 
       {/* Tactile Range Slider Section */}
-      <div className="mt-4 pt-3 border-t border-[var(--border-muted)]">
+      <div className="mt-4 pt-3 border-t-2 border-[var(--border-muted)]">
         <div className="flex items-center justify-between text-xs mb-2">
-          <span className="text-[11px] text-[var(--text-secondary)] font-medium tracking-wide uppercase">
+          <span className="text-[11px] text-[var(--text-secondary)] font-bold tracking-wider uppercase">
             Nivel
           </span>
           <span
-            className={`font-mono text-xs font-bold transition-colors ${
-              isActive ? 'text-[var(--accent)]' : 'text-white'
+            className={`font-mono text-xs font-extrabold transition-colors ${
+              isActive ? 'text-[var(--accent)]' : 'text-[var(--text-primary)]'
             }`}
           >
             {volumePercentage}%

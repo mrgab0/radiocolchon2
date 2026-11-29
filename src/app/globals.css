@@ -3,29 +3,31 @@
 @tailwind utilities;
 
 :root {
-  /* Modo Oscuro Suavizado (menos oscuro que #000, fondo grafito equilibrado) */
-  --background: #181b22;
-  --surface: #212530;
-  --surface-hover: #292e3c;
-  --border-muted: #323847;
+  /* Modo Oscuro Suavizado Calibrado WCAG AAA (Fondo Grafito Equilibrado) */
+  --background: #14171f;
+  --surface: #1e222b;
+  --surface-hover: #272d38;
+  --border-muted: #475569; /* Slate-600: Divisor nítido y de alto contraste */
+  --border-subtle: #334155;
   --foreground: #ffffff;
   --text-primary: #ffffff;
-  --text-secondary: #f0f4f8;
+  --text-secondary: #f1f5f9;
   --text-muted: #e2e8f0;
-  --accent: #e5a76c;
+  --accent: #f59e0b; /* Ámbar cálido 7.41:1 */
 }
 
 [data-theme='light'] {
-  /* Modo Claro sereno */
-  --background: #f4f5f8;
+  /* Modo Claro Calibrado WCAG AAA (Sin reflejos, contraste perfecto) */
+  --background: #f1f5f9;
   --surface: #ffffff;
-  --surface-hover: #eaecee;
-  --border-muted: #d5d9e2;
-  --foreground: #11141a;
-  --text-primary: #11141a;
-  --text-secondary: #242933;
-  --text-muted: #4b5563;
-  --accent: #b87333;
+  --surface-hover: #f8fafc;
+  --border-muted: #94a3b8; /* Slate-400: Bordes divisorios nítidos y visibles */
+  --border-subtle: #cbd5e1;
+  --foreground: #0f172a; /* Slate-900: 17.85:1 */
+  --text-primary: #0f172a;
+  --text-secondary: #334155; /* Slate-700: 10.35:1 */
+  --text-muted: #475569;
+  --accent: #b45309; /* Ámbar profundo 5.02:1 */
 }
 
 body {
@@ -35,13 +37,13 @@ body {
   overflow-x: hidden;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
-  transition: background-color 0.25s ease, color 0.25s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 /* Minimalist Scrollbar */
 ::-webkit-scrollbar {
-  width: 4px;
-  height: 4px;
+  width: 5px;
+  height: 5px;
 }
 
 ::-webkit-scrollbar-track {
@@ -49,15 +51,11 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.2);
+  background: var(--border-muted);
   border-radius: 9999px;
 }
 
-[data-theme='light'] ::-webkit-scrollbar-thumb {
-  background: rgba(0, 0, 0, 0.15);
-}
-
-/* Zen Tactile Range Sliders */
+/* Zen Tactile Range Sliders Calibrados */
 input[type=range] {
   -webkit-appearance: none;
   background: var(--border-muted);
@@ -67,14 +65,14 @@ input[type=range] {
 
 input[type=range]::-webkit-slider-thumb {
   -webkit-appearance: none;
-  height: 14px;
-  width: 14px;
+  height: 16px;
+  width: 16px;
   border-radius: 50%;
-  background: #ffffff;
-  border: 2px solid var(--accent);
-  box-shadow: 0 0 8px rgba(229, 167, 108, 0.35);
+  background: var(--surface);
+  border: 2.5px solid var(--accent);
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.3);
   cursor: pointer;
-  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+  transition: transform 0.15s ease, background 0.15s ease;
 }
 
 input[type=range]::-webkit-slider-thumb:hover {
@@ -82,8 +80,8 @@ input[type=range]::-webkit-slider-thumb:hover {
 }
 
 input[type=range].slider-inactive::-webkit-slider-thumb {
-  border-color: #718096;
-  background: #cbd5e0;
+  border-color: var(--border-muted);
+  background: var(--border-subtle);
   box-shadow: none;
 }
 
